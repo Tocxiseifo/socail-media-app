@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
@@ -13,23 +13,38 @@ import { deletePost, toggleLike } from "@/features/post/data";
 import { PostCard } from "@/features/post/components/post-card";
 import { CommentForm } from "@/features/comment/components/comment-form";
 import { CommentThread } from "@/features/comment/components/comment-thread";
+import { getComments } from "@/features/comment/data";
 
 interface PostDetailScreenProps {
   initialPost: PostDTO;
-  initialComments: CommentDTO[];
   user: SessionUser | null;
+  // initialComments: CommentDTO[];
 }
 
 export function PostDetailScreen({
   initialPost,
-  initialComments,
   user,
 }: PostDetailScreenProps) {
   const router = useRouter();
   const [post, setPost] = useState<PostDTO>(initialPost);
-  const [comments, setComments] = useState<CommentDTO[]>(initialComments);
+  const [comments, setComments] = useState<CommentDTO[]>([]);
+  const [loadingComments, setLoadingComments] = useState(true);
   const [deleting, setDeleting] = useState(false);
 
+useEffect(() => {
+  async function fetchComments() {
+    try {
+      const data = await getComments(post.id);
+      console.log("comments from api:", data);
+      setComments(data);
+    } catch (error) {
+      console.log("comments error:", error);
+      toast.error("Couldn't load comments");
+    }
+  }
+
+  void fetchComments();
+}, [post.id]);
   const handleLikeToggle = () => {
     const target = post;
     const optimistic: PostDTO = {

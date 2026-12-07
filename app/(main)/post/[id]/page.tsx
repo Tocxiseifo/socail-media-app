@@ -25,9 +25,9 @@ export async function generateMetadata({
 export default async function PostPage({ params }: PostPageProps) {
   const { id } = await params;
 
-  const [post, comments, user] = await Promise.all([
+  const [post, user] = await Promise.all([
     getPostById(id),
-    getComments(id),
+    // getComments(id),
     getCurrentUser(),
   ]);
 
@@ -36,8 +36,8 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <PostDetailScreen
       initialPost={post}
-      initialComments={comments}
       user={user}
+      // initialComments={comments}
     />
   );
 }

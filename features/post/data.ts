@@ -41,7 +41,6 @@ export async function toggleLike(
   const response = await apiFetch<{
     likeCount:number
     likedByMe:boolean
-    
   }>(
     `/api/posts/like/${id}` , 
     {
@@ -110,7 +109,7 @@ export async function createPost(input: CreatePostInput): Promise<PostDTO> {
   const post: PostDTO = {
     id: crypto.randomUUID(),
     author: {
-      id: user.id,
+      _id: user.id,
       username: user.username,
       displayName: user.displayName,
       avatarUrl: user.avatarUrl,

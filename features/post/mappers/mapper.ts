@@ -6,7 +6,7 @@ export  function mapPostToDTO(post:BackendPost) :PostDTO {
         id:post._id,
         imageUrl:post.Image[0] ?? null,
         author:{
-            id:post.author._id,
+            _id:post.author._id,
             username:post.author.username,
             displayName:post.author.displayName,
             avatarUrl:post.author.avatar ?? null //add ?? to return the value if the result equal to undefined

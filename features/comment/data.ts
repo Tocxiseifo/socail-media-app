@@ -2,9 +2,14 @@ import { getCurrentUser } from "@/features/auth/data";
 import { adjustCommentCount } from "@/features/post/data";
 import type {
   AddCommentInput,
+  AddCommentResponse,
   CommentDTO,
+  Comments,
 } from "@/features/comment/types/comment";
 import { mockComments } from "@/features/comment/fixtures";
+import { apiFetch } from "@/lib/api";
+import { mapCommentToDTO } from "./mapper/commentMapper";
+import { CommentType } from "@/types/BackEndPost";
 
 let store: CommentDTO[] = [...mockComments];
 
@@ -13,34 +18,22 @@ function delay(ms: number): Promise<void> {
 }
 
 export async function getComments(postId: string): Promise<CommentDTO[]> {
-  await delay(150);
-  return store
-    .filter((comment) => comment.postId === postId)
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  const response: Comments = await apiFetch(`/api/posts/comment/${postId}` ,{
+    method:"GET"
+  })
+  return response.comments.map(mapCommentToDTO)
 }
 
 export async function addComment(input: AddCommentInput): Promise<CommentDTO> {
-  const viewer = await getCurrentUser();
-  if (!viewer) throw new Error("Authentication required");
 
-  await delay(200);
 
-  const comment: CommentDTO = {
-    id: crypto.randomUUID(),
-    postId: input.postId,
-    author: {
-      id: viewer.id,
-      username: viewer.username,
-      displayName: viewer.displayName,
-      avatarUrl: viewer.avatarUrl,
-    },
-    text: input.text.trim(),
-    createdAt: new Date().toISOString(),
-  };
-
-  store = [...store, comment];
-  await adjustCommentCount(input.postId, 1);
-  return comment;
+  const response : AddCommentResponse = await apiFetch(`/api/posts/comment/${input.postId}`,{
+    method:"POST",
+    body:JSON.stringify({
+      content:input.text
+    })
+  }) 
+  return mapCommentToDTO(response.comments);
 }
 
 export async function deleteComment(commentId: string): Promise<void> {

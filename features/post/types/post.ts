@@ -1,5 +1,5 @@
 export interface PostAuthor {
-  id: string;
+  _id: string;
   username: string;
   displayName: string;
   avatarUrl: string | null;

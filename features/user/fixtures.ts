@@ -1,6 +1,4 @@
-// TEMPORARY (mock data): delete when the user/follow backend lands.
-import { mockAuthors } from "@/features/post/fixtures";
-
+// TEMPORARY (mock data): delete when the user/follow backend is fully wired.
 export interface MockUser extends Record<string, unknown> {
   username: string;
   displayName: string;
@@ -44,7 +42,3 @@ export const mockFollows: Array<readonly [string, string]> = [
   ["felix", "aiko"],
   ["jonas", "felix"],
 ];
-
-export function mockAvatarFor(username: string): string | null {
-  return mockAuthors[username]?.avatarUrl ?? null;
-}

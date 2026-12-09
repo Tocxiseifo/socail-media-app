@@ -3,11 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 
-import { getCurrentUser } from "@/features/auth/data";
+import { getCurrentUser } from "@/features/auth/data.server";
 import {
   getProfile,
   getUserFollowers,
-} from "@/features/user/data";
+} from "@/features/user/data.server";
 import { UserList } from "@/features/user/components/user-list";
 import { PageHeader } from "@/components/page-header";
 import { buttonVariants } from "@/components/ui/button";

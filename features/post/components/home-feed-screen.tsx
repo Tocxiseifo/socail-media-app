@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import type { FeedPage } from "@/features/post/types/post";
 import { usePostList } from "@/features/post/hooks/use-post-list";
-import { getHomeFeed } from "@/features/post/data";
+import { getHomeFeed } from "@/features/post/data.client";
 import type { SessionUser } from "@/features/auth/types/user";
 import { Composer } from "@/features/post/components/composer";
 import { PostFeed } from "@/features/post/components/post-feed";
@@ -52,8 +52,12 @@ export function HomeFeedScreen({ initialPage, user }: HomeFeedScreenProps) {
     <div className="flex flex-col gap-6">
       {user ? (
         <Composer
-          displayName={user.displayName}
-          avatarUrl={user.avatarUrl}
+          author={{
+            _id: user.id,
+            username: user.username,
+            displayName: user.displayName,
+            avatarUrl: user.avatarUrl,
+          }}
           onCreated={prepend}
         />
       ) : null}

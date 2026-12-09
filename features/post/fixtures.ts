@@ -1,27 +1,27 @@
-// TEMPORARY (mock data): delete when the post backend lands.
+// TEMPORARY (mock data): delete when the post backend is fully wired.
 import type { PostAuthor, PostDTO } from "./types/post";
 
-export const mockAuthors: Record<string, PostAuthor> = {
+const mockAuthors: Record<string, PostAuthor> = {
   mira: {
-    id: "0198c7a2-7b6a-7d5f-9f3e-2b1d4a6c8e10",
+    _id: "0198c7a2-7b6a-7d5f-9f3e-2b1d4a6c8e10",
     username: "mira",
     displayName: "Mira Kova",
     avatarUrl: null,
   },
   jonas: {
-    id: "0198c7a2-7b6a-7d5f-9f3e-2b1d4a6c8e11",
+    _id: "0198c7a2-7b6a-7d5f-9f3e-2b1d4a6c8e11",
     username: "jonas",
     displayName: "Jonas Reinholt",
     avatarUrl: null,
   },
   aiko: {
-    id: "0198c7a2-7b6a-7d5f-9f3e-2b1d4a6c8e12",
+    _id: "0198c7a2-7b6a-7d5f-9f3e-2b1d4a6c8e12",
     username: "aiko",
     displayName: "Aiko Tanabe",
     avatarUrl: null,
   },
   felix: {
-    id: "0198c7a2-7b6a-7d5f-9f3e-2b1d4a6c8e13",
+    _id: "0198c7a2-7b6a-7d5f-9f3e-2b1d4a6c8e13",
     username: "felix",
     displayName: "Felix Aranda",
     avatarUrl: null,

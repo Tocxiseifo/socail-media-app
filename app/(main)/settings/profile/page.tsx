@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { getCurrentUser } from "@/features/auth/data";
-import { getProfile } from "@/features/user/data";
+import { getCurrentUser } from "@/features/auth/data.server";
+import { getProfile } from "@/features/user/data.server";
 import { ProfileSettingsForm } from "@/features/settings/components/profile-settings-form";
 import { PageHeader } from "@/components/page-header";
 

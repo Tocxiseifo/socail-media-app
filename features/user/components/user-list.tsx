@@ -34,6 +34,7 @@ export function UserList({ users, viewerUsername }: UserListProps) {
               <FollowButton
                 username={user.username}
                 initialIsFollowing={user.isFollowing}
+                viewerUsername={viewerUsername}
               />
             ) : undefined
           }

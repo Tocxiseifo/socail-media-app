@@ -9,11 +9,11 @@ import { toast } from "sonner";
 import type { PostDTO } from "@/features/post/types/post";
 import type { CommentDTO } from "@/features/comment/types/comment";
 import type { SessionUser } from "@/features/auth/types/user";
-import { deletePost, toggleLike } from "@/features/post/data";
+import { deletePost, toggleLike } from "@/features/post/data.client";
 import { PostCard } from "@/features/post/components/post-card";
 import { CommentForm } from "@/features/comment/components/comment-form";
 import { CommentThread } from "@/features/comment/components/comment-thread";
-import { getComments } from "@/features/comment/data";
+import { getComments } from "@/features/comment/data.client";
 
 interface PostDetailScreenProps {
   initialPost: PostDTO;

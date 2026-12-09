@@ -22,9 +22,10 @@ Backend:
 
 ## Authentication
 Current auth system:
-- JWT authentication
-- accessToken stored in localStorage as vesper_token
-- User stored as vesper_user
+- Cookie-based JWT authentication (HttpOnly `accessToken` + `refreshToken`)
+- No tokens or user data in localStorage; the browser holds cookies only
+- Session bootstrap via `GET /api/auth/me`
+- Server code reads cookies with `next/headers`; client code uses `credentials: "include"`
 
 Backend:
 - API runs on localhost:3300

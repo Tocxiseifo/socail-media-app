@@ -1,12 +1,14 @@
-import { getCurrentUser } from "@/features/auth/data";
-import { countPostsByAuthor } from "@/features/post/data";
+import { countPostsByAuthor } from "@/features/post/mock-store";
+import type { ProfileInput } from "./schemas/profile";
 import type {
   FollowState,
   ProfileCardUser,
   UserProfile,
-} from "@/features/user/types/user";
-import type { ProfileInput } from "@/features/user/schemas/profile";
-import { mockFollows, mockUsers } from "@/features/user/fixtures";
+} from "./types/user";
+import { mockFollows, mockUsers } from "./fixtures";
+
+// TEMPORARY in-memory store for profile/follow features whose backend writes
+// are not wired yet. Environment-agnostic so server and client share it.
 
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -22,7 +24,10 @@ function followerCountOf(username: string): number {
   return mockFollows.filter(([, following]) => following === target).length;
 }
 
-function isFollowingUser(viewerUsername: string | null, username: string): boolean {
+function isFollowingUser(
+  viewerUsername: string | null,
+  username: string
+): boolean {
   if (!viewerUsername) return false;
   const target = username.toLowerCase();
   return mockFollows.some(
@@ -55,10 +60,10 @@ export async function getProfile(
   };
 }
 
-async function toCardUsers(
+function toCardUsers(
   usernames: string[],
   viewerUsername: string | null
-): Promise<ProfileCardUser[]> {
+): ProfileCardUser[] {
   return usernames
     .map((username) => findUser(username))
     .filter((user): user is NonNullable<typeof user> => Boolean(user))
@@ -97,35 +102,34 @@ export async function getUserFollowing(
 }
 
 export async function updateProfile(
-  input: ProfileInput
+  input: ProfileInput,
+  viewerUsername: string
 ): Promise<UserProfile | null> {
-  const viewer = await getCurrentUser();
-  if (!viewer) throw new Error("Authentication required");
-
   await delay(200);
 
-  const user = findUser(viewer.username);
+  const user = findUser(viewerUsername);
   if (!user) return null;
 
   user.displayName = input.displayName;
   user.bio = input.bio.length > 0 ? input.bio : null;
 
-  return getProfile(user.username, viewer.username);
+  return getProfile(user.username, viewerUsername);
 }
 
-export async function toggleFollow(username: string): Promise<FollowState> {
+export async function toggleFollow(
+  username: string,
+  viewerUsername: string
+): Promise<FollowState> {
   await delay(150);
 
-  const viewer = await getCurrentUser();
-  if (!viewer) throw new Error("Authentication required");
-
   const target = username.toLowerCase();
-  if (viewer.username === target) {
+  const viewer = viewerUsername.toLowerCase();
+  if (viewer === target) {
     throw new Error("You cannot follow yourself");
   }
 
   const edgeIndex = mockFollows.findIndex(
-    ([source, following]) => source === viewer.username && following === target
+    ([source, following]) => source === viewer && following === target
   );
 
   let isFollowing: boolean;
@@ -133,7 +137,7 @@ export async function toggleFollow(username: string): Promise<FollowState> {
     mockFollows.splice(edgeIndex, 1);
     isFollowing = false;
   } else {
-    mockFollows.push([viewer.username, target]);
+    mockFollows.push([viewer, target]);
     isFollowing = true;
   }
 

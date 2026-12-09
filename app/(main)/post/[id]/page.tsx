@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { getCurrentUser } from "@/features/auth/data";
-import { getPostById } from "@/features/post/data";
-import { getComments } from "@/features/comment/data";
+import { getCurrentUser } from "@/features/auth/data.server";
+import { getPostById } from "@/features/post/data.server";
 import { PostDetailScreen } from "@/features/post/components/post-detail-screen";
 
 interface PostPageProps {
@@ -27,17 +26,10 @@ export default async function PostPage({ params }: PostPageProps) {
 
   const [post, user] = await Promise.all([
     getPostById(id),
-    // getComments(id),
     getCurrentUser(),
   ]);
 
   if (!post) notFound();
 
-  return (
-    <PostDetailScreen
-      initialPost={post}
-      user={user}
-      // initialComments={comments}
-    />
-  );
+  return <PostDetailScreen initialPost={post} user={user} />;
 }

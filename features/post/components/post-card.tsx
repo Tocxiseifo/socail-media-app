@@ -49,10 +49,8 @@ export function PostCard({
 }: PostCardProps) {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-
   const isOwner = post.author.username === viewerUsername;
   const isGuest = viewerUsername === null;
-  console.log(post.likedByMe)
   return (
     <article className="group rounded-xl border bg-card p-4 transition-shadow hover:shadow-glow sm:p-6">
       <div className="flex items-start gap-3">

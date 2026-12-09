@@ -1,8 +1,6 @@
-
 import type { Metadata } from "next";
 
-import { getCurrentUser } from "@/features/auth/data";
-import { getHomeFeed } from "@/features/post/data";
+import { getCurrentUser } from "@/features/auth/data.server";
 import { HomeFeedScreen } from "@/features/post/components/home-feed-screen";
 import { PageHeader } from "@/components/page-header";
 
@@ -11,10 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  // const [user, initialPage] = await Promise.all([
-  //   getCurrentUser(),
-  //   getHomeFeed(),
-  // ]);
   const user = await getCurrentUser();
 
   return (
@@ -23,12 +17,13 @@ export default async function HomePage() {
         title="Home"
         description={user ? "Posts from people you follow." : undefined}
       />
-      <HomeFeedScreen  initialPage={{
-        items: [],
-        nextCursor: null,
+      <HomeFeedScreen
+        initialPage={{
+          items: [],
+          nextCursor: null,
         }}
         user={user}
-       />
+      />
     </div>
   );
 }

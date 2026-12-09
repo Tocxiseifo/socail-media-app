@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { usePostList } from "@/features/post/hooks/use-post-list";
-import { getPostsByAuthor } from "@/features/post/data";
+import { getPostsByAuthor } from "@/features/post/data.client";
 import { PostCard } from "@/features/post/components/post-card";
 import { PostListSkeleton } from "@/features/post/components/post-list-skeleton";
 import { Button } from "@/components/ui/button";

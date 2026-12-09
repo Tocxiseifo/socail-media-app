@@ -3,13 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FileTextIcon, PencilIcon } from "lucide-react";
 
-import { getCurrentUser } from "@/features/auth/data";
-import { getPostsByAuthor } from "@/features/post/data";
+import { getCurrentUser } from "@/features/auth/data.server";
+import { getPostsByAuthor } from "@/features/post/data.server";
 import {
   getProfile,
   getUserFollowers,
   getUserFollowing,
-} from "@/features/user/data";
+} from "@/features/user/data.server";
 import { ProfileHeader } from "@/features/user/components/profile-header";
 import { FollowButton } from "@/features/user/components/follow-button";
 import { ProfileTabs } from "@/features/user/components/profile-tabs";
@@ -68,6 +68,7 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
             <FollowButton
               username={profile.username}
               initialIsFollowing={profile.isFollowing}
+              viewerUsername={viewer.username}
             />
           ) : (
             <Link

@@ -4,18 +4,20 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import type { FollowState } from "@/features/user/types/user";
-import { toggleFollow } from "@/features/user/data";
+import { toggleFollow } from "@/features/user/data.client";
 import { Button } from "@/components/ui/button";
 
 interface FollowButtonProps {
   username: string;
   initialIsFollowing: boolean;
+  viewerUsername: string;
   onChanged?: (state: FollowState) => void;
 }
 
 export function FollowButton({
   username,
   initialIsFollowing,
+  viewerUsername,
   onChanged,
 }: FollowButtonProps) {
   const [isFollowing, setIsFollowing] = useState(initialIsFollowing);
@@ -26,7 +28,7 @@ export function FollowButton({
     setIsFollowing(optimistic);
     setPending(true);
 
-    void toggleFollow(username)
+    void toggleFollow(username, viewerUsername)
       .then((result) => {
         setIsFollowing(result.isFollowing);
         onChanged?.(result);

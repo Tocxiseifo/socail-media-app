@@ -5,15 +5,14 @@ import { Loader2Icon, SendHorizontalIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { POST_TEXT_MAX_LENGTH, postSchema } from "@/features/post/schemas/post";
-import type { PostDTO } from "@/features/post/types/post";
-import { createPost } from "@/features/post/data";
+import type { PostAuthor, PostDTO } from "@/features/post/types/post";
+import { createPost } from "@/features/post/data.client";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
 
 interface ComposerProps {
-  displayName: string;
-  avatarUrl: string | null;
+  author: PostAuthor;
   onCreated: (post: PostDTO) => void;
 }
 
@@ -25,7 +24,7 @@ function initials(displayName: string): string {
     .join("");
 }
 
-export function Composer({ displayName, avatarUrl, onCreated }: ComposerProps) {
+export function Composer({ author, onCreated }: ComposerProps) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -43,7 +42,7 @@ export function Composer({ displayName, avatarUrl, onCreated }: ComposerProps) {
     setError(null);
     setSubmitting(true);
     try {
-      const post = await createPost(parsed.data);
+      const post = await createPost(parsed.data, author);
       onCreated(post);
       setText("");
       toast.success("Posted");
@@ -62,8 +61,8 @@ export function Composer({ displayName, avatarUrl, onCreated }: ComposerProps) {
         className="flex gap-3"
       >
         <Avatar className="mt-1 hidden size-10 sm:flex">
-          {avatarUrl ? <AvatarImage src={avatarUrl} alt="" /> : null}
-          <AvatarFallback>{initials(displayName)}</AvatarFallback>
+          {author.avatarUrl ? <AvatarImage src={author.avatarUrl} alt="" /> : null}
+          <AvatarFallback>{initials(author.displayName)}</AvatarFallback>
         </Avatar>
 
         <div className="min-w-0 flex-1">

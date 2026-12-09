@@ -9,7 +9,7 @@ import {
   commentSchema,
 } from "@/features/comment/schemas/comment";
 import type { CommentDTO } from "@/features/comment/types/comment";
-import { addComment } from "@/features/comment/data";
+import { addComment } from "@/features/comment/data.client";
 import type { PostAuthor } from "@/features/post/types/post";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";

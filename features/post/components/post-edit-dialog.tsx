@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { POST_TEXT_MAX_LENGTH, postSchema } from "@/features/post/schemas/post";
 import type { PostDTO } from "@/features/post/types/post";
-import { updatePost } from "@/features/post/data";
+import { updatePost } from "@/features/post/data.client";
 import {
   Dialog,
   DialogContent,

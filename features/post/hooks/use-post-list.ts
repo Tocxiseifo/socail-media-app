@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { toast } from "sonner";
 
 import type { PostDTO } from "@/features/post/types/post";
-import { deletePost, toggleLike } from "@/features/post/data";
+import { deletePost, toggleLike } from "@/features/post/data.client";
 
 interface UsePostListOptions {
   initialItems: PostDTO[];

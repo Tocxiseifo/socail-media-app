@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { PlusIcon } from "lucide-react";
 
-import { getCurrentUser } from "@/features/auth/data";
+import { getCurrentUser } from "@/features/auth/data.server";
 import { SidebarNav } from "@/components/sidebar-nav";
 import { SidebarUserBlock } from "@/components/sidebar-user-block";
 import { BottomNav } from "@/components/bottom-nav";

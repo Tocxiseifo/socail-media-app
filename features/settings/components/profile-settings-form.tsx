@@ -12,7 +12,7 @@ import {
   BIO_MAX_LENGTH,
   type ProfileInput,
 } from "@/features/user/schemas/profile";
-import { updateProfile } from "@/features/user/data";
+import { updateProfile } from "@/features/user/data.client";
 import { FormActions, FormField } from "@/features/auth/components/form-field";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -49,7 +49,7 @@ export function ProfileSettingsForm({ profile }: ProfileSettingsFormProps) {
 
   const onSubmit = async (values: ProfileInput) => {
     try {
-      await updateProfile(values);
+      await updateProfile(values, profile.username);
       toast.success("Profile updated");
       router.push(`/u/${profile.username}`);
     } catch {

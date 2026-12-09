@@ -17,11 +17,14 @@ interface CommentItemProps {
 }
 
 function initials(displayName: string): string {
+  console.log(displayName);
+  
   return displayName
     .split(" ")
     .map((part) => part.charAt(0).toUpperCase())
     .slice(0, 2)
     .join("");
+
 }
 
 export function CommentItem({

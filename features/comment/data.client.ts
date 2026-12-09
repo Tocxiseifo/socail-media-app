@@ -23,3 +23,10 @@ export async function addComment(input: AddCommentInput): Promise<CommentDTO> {
   );
   return mapCommentToDTO(response.comment);
 }
+
+export async function deleteComment(commentId:string) {
+  const response = await apiFetch(`/api/posts/comment/${commentId}` , {
+    method:"DELETE"
+  })
+  return response
+}

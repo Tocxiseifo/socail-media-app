@@ -13,7 +13,7 @@ import { deletePost, toggleLike } from "@/features/post/data.client";
 import { PostCard } from "@/features/post/components/post-card";
 import { CommentForm } from "@/features/comment/components/comment-form";
 import { CommentThread } from "@/features/comment/components/comment-thread";
-import { getComments } from "@/features/comment/data.client";
+import { deleteComment, getComments } from "@/features/comment/data.client";
 
 interface PostDetailScreenProps {
   initialPost: PostDTO;
@@ -74,14 +74,20 @@ useEffect(() => {
     setPost((current) => ({ ...current, commentCount: current.commentCount + 1 }));
   };
 
-  const handleCommentDeleted = (commentId: string) => {
-    setComments((current) =>
-      current.filter((comment) => comment.id !== commentId)
-    );
-    setPost((current) => ({
-      ...current,
-      commentCount: Math.max(0, current.commentCount - 1),
-    }));
+  const handleCommentDeleted = async (commentId: string) => {
+    try {
+      await deleteComment(commentId)
+      setComments((current) =>
+        current.filter((comment) => comment.id !== commentId)
+      );
+      setPost((current) => ({
+        ...current,
+        commentCount: Math.max(0, current.commentCount - 1),
+      }));
+      toast.success("Comment deleted");
+    } catch (error) {
+      toast.error("Couldn't delete comment");
+    } 
   };
 
   const handlePostDeleted = async () => {

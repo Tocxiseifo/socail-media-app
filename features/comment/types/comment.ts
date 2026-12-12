@@ -13,3 +13,8 @@ export interface AddCommentInput {
   postId: string;
   text: string;
 }
+
+export interface EditComment {
+  commentId:string
+  content:string
+}

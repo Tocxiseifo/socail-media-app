@@ -4,8 +4,8 @@ import type {
   CreateCommentResponse,
 } from "@/lib/api/types";
 import { mapCommentToDTO } from "./mapper/commentMapper";
-import type { AddCommentInput, CommentDTO } from "./types/comment";
-
+import type { AddCommentInput, CommentDTO, EditComment } from "./types/comment";
+  
 export async function getComments(postId: string): Promise<CommentDTO[]> {
   const response = await apiFetch<CommentsResponse>(
     `/api/posts/comment/${postId}`
@@ -27,6 +27,14 @@ export async function addComment(input: AddCommentInput): Promise<CommentDTO> {
 export async function deleteComment(commentId:string) {
   const response = await apiFetch(`/api/posts/comment/${commentId}` , {
     method:"DELETE"
+  })
+  return response
+}
+
+export async function editComment(commentId:string , input:AddCommentInput) {
+  const response = await apiFetch<EditComment>(`/api/posts/comment/${commentId}` , {
+    method:"PATCH",
+    body:JSON.stringify({content :input.text})
   })
   return response
 }

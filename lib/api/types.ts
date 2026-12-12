@@ -73,6 +73,9 @@ export interface CreateCommentResponse {
   msg?: string;
 }
 
+export interface EditComment {
+  comment:BackendComment
+}
 export interface LikeResponse {
   likeCount: number;
   likedByMe: boolean;

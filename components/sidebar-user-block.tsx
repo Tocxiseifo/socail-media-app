@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import SidebarNotUserBlock from "./sidebar-notuser-block";
+import { useAuth } from "@/features/auth/context";
 
 function initials(displayName: string): string {
   return displayName
@@ -23,6 +23,8 @@ function initials(displayName: string): string {
 }
 
 export function SidebarUserBlock({ user }: { user: SessionUser }) {
+  const { logout } = useAuth();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -60,8 +62,8 @@ export function SidebarUserBlock({ user }: { user: SessionUser }) {
           <SettingsIcon strokeWidth={1.5} />
           Settings
         </DropdownMenuItem>
-        <DropdownMenuItem render={<Link href="/settings/profile" />} className="text-red-400 ">
-          <LogOut strokeWidth={1.5} />
+        <DropdownMenuItem render={<Link href="/login" onClick={() => void logout()} />} className="text-red-400 ">
+          <LogOut strokeWidth={1.5}  />
           Logout
         </DropdownMenuItem>
       </DropdownMenuContent>

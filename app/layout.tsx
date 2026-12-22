@@ -3,6 +3,8 @@ import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/features/auth/context";
+import { NotificationProvider } from "@/features/notification/context";
+import  SocketProvider  from "@/providers/socketProvider"
 
 const inter = Inter({
   variable: "--font-inter",
@@ -30,7 +32,11 @@ export default function RootLayout({
         className={`${inter.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
         <AuthProvider>
-          {children}
+          <SocketProvider>
+            <NotificationProvider>
+              {children}
+            </NotificationProvider>
+          </SocketProvider>
         </AuthProvider>
         <Toaster />
       </body>

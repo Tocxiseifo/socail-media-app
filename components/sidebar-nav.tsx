@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BellIcon,
   CircleUserIcon,
   HomeIcon,
   SettingsIcon,
@@ -10,17 +11,25 @@ import {
 } from "lucide-react";
 
 import type { SessionUser } from "@/features/auth/types/user";
+import { NotificationUnreadBadge } from "@/features/notification/components/notification-unread-badge";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
   label: string;
   href: string;
   icon: LucideIcon;
+  showUnreadBadge?: boolean;
 }
 
 function memberItems(username: string): NavItem[] {
   return [
     { label: "Home", href: "/", icon: HomeIcon },
+    {
+      label: "Notifications",
+      href: "/notifications",
+      icon: BellIcon,
+      showUnreadBadge: true,
+    },
     { label: "Profile", href: `/u/${username}`, icon: CircleUserIcon },
     { label: "Settings", href: "/settings/profile", icon: SettingsIcon },
   ];
@@ -47,6 +56,9 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
       ) : null}
       <Icon className="size-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       {item.label}
+      {item.showUnreadBadge ? (
+        <NotificationUnreadBadge className="ml-auto" />
+      ) : null}
     </Link>
   );
 }

@@ -81,3 +81,47 @@ export interface LikeResponse {
   likedByMe: boolean;
   msg?: string;
 }
+
+export type BackendNotificationType = "follow" | "like" | "comment";
+
+export interface BackendNotificationSender {
+  _id: string;
+  username: string;
+  displayName?: string;
+  avatar?: string | null;
+}
+
+export interface BackendNotification {
+  _id: string;
+  recipient?: string;
+  sender: BackendNotificationSender;
+  targetId: string;
+  type: BackendNotificationType;
+  isRead: boolean;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface NotificationsResponse {
+  msg?: string;
+  userNotification: BackendNotification[];
+  pagination: {
+    totalNotification: number;
+    totalPages: number;
+    currantPage: number;
+    unread: number;
+  };
+}
+
+export interface MarkNotificationReadResponse {
+  msg?: string;
+  updated: {
+    _id: string;
+    isRead: boolean;
+  };
+}
+
+export interface MarkAllNotificationsReadResponse {
+  msg?: string;
+  updatedCount: number;
+}

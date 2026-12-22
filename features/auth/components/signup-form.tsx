@@ -100,7 +100,7 @@ export function SignupForm() {
       >
       {isSubmitting ? "Creating account..." : "Sign up"}
       </button>
-      <a href="/signup">
+      <a href="/login">
         Log in
       </a>
       </FormActions>

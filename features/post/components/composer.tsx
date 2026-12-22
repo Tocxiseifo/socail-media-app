@@ -42,7 +42,7 @@ export function Composer({ author, onCreated }: ComposerProps) {
     setError(null);
     setSubmitting(true);
     try {
-      const post = await createPost(parsed.data, author);
+      const post = await createPost(parsed.data);
       onCreated(post);
       setText("");
       toast.success("Posted");

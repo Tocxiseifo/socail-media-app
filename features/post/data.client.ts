@@ -1,18 +1,16 @@
 import { apiFetch } from "@/lib/api/client";
-import type { FeedResponse, LikeResponse } from "@/lib/api/types";
-import { mapPostToDTO } from "./mappers/mapper";
+import { ApiError } from "@/lib/api/errors";
+import type {
+  FeedResponse,
+  LikeResponse,
+  UpdatePostResponse,
+} from "@/lib/api/types";
+import { mapEditedPostToDTO, mapPostToDTO } from "./mappers/mapper";
 import {
   createPost as createPostInStore,
-  deletePost as deletePostInStore,
   getPostsByAuthor,
-  updatePost as updatePostInStore,
 } from "./mock-store";
-import type {
-  CreatePostInput,
-  FeedPage,
-  PostAuthor,
-  PostDTO,
-} from "./types/post";
+import type { CreatePostInput, FeedPage, PostDTO } from "./types/post";
 
 export { getPostsByAuthor };
 
@@ -20,6 +18,8 @@ export async function getHomeFeed(_options?: {
   cursor?: string;
 }): Promise<FeedPage> {
   const response = await apiFetch<FeedResponse>("/api/posts/feed");
+  console.log(response);
+
   return {
     items: response.feeds.map(mapPostToDTO),
     nextCursor: null,
@@ -39,18 +39,37 @@ export async function toggleLike(
 
 export async function createPost(
   input: CreatePostInput,
-  author: PostAuthor
 ): Promise<PostDTO> {
-  return createPostInStore(input, author);
+  return createPostInStore(input);
 }
 
 export async function updatePost(
-  id: string,
+  currentPost: PostDTO,
   input: CreatePostInput
 ): Promise<PostDTO | null> {
-  return updatePostInStore(id, input);
+  try {
+    const response = await apiFetch<UpdatePostResponse>(
+      `/api/posts/${currentPost.id}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({
+          content: input.text,
+          Image: currentPost.imageUrl ? [currentPost.imageUrl] : [],
+        }),
+      }
+    );
+
+    return mapEditedPostToDTO(currentPost, response.editedPost);
+  } catch (error) {
+    if (error instanceof ApiError && (error.status === 400 || error.status === 404)) {
+      return null;
+    }
+    throw error;
+  }
 }
 
 export async function deletePost(id: string): Promise<void> {
-  return deletePostInStore(id);
+  await apiFetch(`/api/posts/${id}` , {
+    method:"DELETE"
+  })
 }

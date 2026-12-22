@@ -33,6 +33,8 @@ interface PostCardProps {
 }
 
 function initials(displayName: string): string {
+  if (!displayName) return "?";
+  
   return displayName
     .split(" ")
     .map((part) => part.charAt(0).toUpperCase())

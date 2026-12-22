@@ -87,7 +87,10 @@ useEffect(() => {
       toast.success("Comment deleted");
     } catch (error) {
       toast.error("Couldn't delete comment");
-    } 
+      console.log(error)
+    } finally {
+    setDeleting(false);
+  }
   };
 
   const handlePostDeleted = async () => {

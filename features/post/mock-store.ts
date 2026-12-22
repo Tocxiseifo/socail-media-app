@@ -1,10 +1,8 @@
+import { apiFetch } from "@/lib/api/client";
 import { mockPosts } from "./fixtures";
-import type {
-  CreatePostInput,
-  FeedPage,
-  PostAuthor,
-  PostDTO,
-} from "./types/post";
+import type { CreatePostInput, FeedPage, PostDTO } from "./types/post";
+import { mapPostToDTO } from "./mappers/mapper";
+import { BackendPost } from "@/types/BackEndPost";
 
 // TEMPORARY in-memory store for post features whose backend writes are not
 // wired yet. It is environment-agnostic (no fetch, no server-only APIs) so the
@@ -49,43 +47,23 @@ export async function getPostsByAuthor(options: {
 export function countPostsByAuthor(username: string): number {
   return store.filter((post) => post.author.username === username).length;
 }
-
-export async function createPost(
-  input: CreatePostInput,
-  author: PostAuthor
-): Promise<PostDTO> {
-  const post: PostDTO = {
-    id: crypto.randomUUID(),
-    author,
-    text: input.text.trim(),
-    imageUrl: null,
-    likeCount: 0,
-    commentCount: 0,
-    likedByMe: false,
-    createdAt: new Date().toISOString(),
-    editedAt: null,
-  };
-
-  store = [post, ...store];
-  return post;
+interface CreatePostResponse {
+  msg: string;
+  post: BackendPost;
 }
 
-export async function updatePost(
-  id: string,
+export async function createPost(
   input: CreatePostInput
-): Promise<PostDTO | null> {
-  await delay(200);
+): Promise<PostDTO> {
+  const response = await apiFetch<CreatePostResponse>("/api/posts", {
+    method: "POST",
+    body: JSON.stringify({
+      content: input.text,
+      Image: [],
+    }),
+  });
 
-  const existing = store.find((post) => post.id === id);
-  if (!existing) return null;
-
-  const updated: PostDTO = {
-    ...existing,
-    text: input.text.trim(),
-    editedAt: new Date().toISOString(),
-  };
-  store = store.map((post) => (post.id === id ? updated : post));
-  return updated;
+  return mapPostToDTO(response.post);
 }
 
 export async function deletePost(id: string): Promise<void> {

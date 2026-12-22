@@ -51,11 +51,14 @@ export function PostEditDialog({
       return;
     }
 
+    setError(null);
     setSaving(true);
     try {
-      const updated = await updatePost(post.id, parsed.data);
+      const updated = await updatePost(post, parsed.data);
       if (updated) onSaved(updated);
       else setError("This post no longer exists.");
+    } catch {
+      setError("Couldn't save your changes. Please try again.");
     } finally {
       setSaving(false);
     }

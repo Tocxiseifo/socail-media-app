@@ -62,6 +62,18 @@ export interface PostResponse {
   msg?: string;
 }
 
+export interface BackendUpdatedPost {
+  _id: string;
+  content: string;
+  Image?: string[];
+  updatedAt: string;
+}
+
+export interface UpdatePostResponse {
+  editedPost: BackendUpdatedPost;
+  msg?: string;
+}
+
 export interface CommentsResponse {
   comments: BackendComment[];
   msg?: string;

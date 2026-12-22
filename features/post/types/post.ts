@@ -24,4 +24,5 @@ export interface FeedPage {
 
 export interface CreatePostInput {
   text: string;
+  Image?: string 
 }

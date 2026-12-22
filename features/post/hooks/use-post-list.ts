@@ -47,10 +47,18 @@ export function usePostList({ initialItems }: UsePostListOptions) {
     toast.success("Post updated");
   }
 
-  function deleted(postId: string) {
-    setPosts((current) => current.filter((post) => post.id !== postId));
-    void deletePost(postId).catch(() => toast.error("Couldn't delete post"));
-    toast.success("Post deleted");
+  async function deleted(postId: string) {
+    try {
+      await deletePost(postId);
+
+      setPosts((current) =>
+        current.filter((post) => post.id !== postId)
+      );
+
+      toast.success("Post deleted");
+    } catch {
+      toast.error("Couldn't delete post");
+    }
   }
 
   function prepend(item: PostDTO) {

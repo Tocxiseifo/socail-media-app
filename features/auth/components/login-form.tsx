@@ -1,14 +1,19 @@
 ﻿"use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
+import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { loginSchema, type LoginInput } from "@/features/auth/schemas/auth";
-import { FormField } from "@/features/auth/components/form-field";
-import { FormActions } from "@/features/auth/components/form-field";
+import {
+  FormActions,
+  FormField,
+} from "@/features/auth/components/form-field";
 import { useAuth } from "@/features/auth/context";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export function LoginForm() {
   const router = useRouter();
@@ -20,6 +25,7 @@ export function LoginForm() {
     handleSubmit,
     formState: { errors },
   } = useForm<LoginInput>({
+    resolver: standardSchemaResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
@@ -61,16 +67,16 @@ export function LoginForm() {
         registration={register("password")}
       />
       <FormActions>
-        <button
-          type="submit"
-          disabled={isSubmitting}
-        >
+        <Button type="submit" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? "Logging in..." : "Log in"}
-        </button>
+        </Button>
 
-        <a href="/signup">
+        <Link
+          href="/signup"
+          className={buttonVariants({ variant: "outline", className: "w-full" })}
+        >
           Create an account
-        </a>
+        </Link>
       </FormActions>
     </form>
   );

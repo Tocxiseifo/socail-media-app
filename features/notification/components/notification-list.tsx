@@ -96,16 +96,12 @@ export function NotificationList() {
         />
       ) : null}
 
-      {isLoadingMore ? <NotificationListSkeleton /> : null}
-
-      {hasMore && !loadMoreError ? (
+      {isLoadingMore ? (
+        <NotificationListSkeleton />
+      ) : hasMore && !loadMoreError ? (
         <div className="flex justify-center pt-2">
-          <Button
-            variant="outline"
-            onClick={() => void loadMore()}
-            disabled={isLoadingMore}
-          >
-            {isLoadingMore ? "Loading…" : "Load more"}
+          <Button variant="outline" onClick={() => void loadMore()}>
+            Load more
           </Button>
         </div>
       ) : null}

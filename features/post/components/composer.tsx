@@ -10,18 +10,11 @@ import { createPost } from "@/features/post/data.client";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
+import { getInitials } from "@/lib/initials";
 
 interface ComposerProps {
   author: PostAuthor;
   onCreated: (post: PostDTO) => void;
-}
-
-function initials(displayName: string): string {
-  return displayName
-    .split(" ")
-    .map((part) => part.charAt(0).toUpperCase())
-    .slice(0, 2)
-    .join("");
 }
 
 export function Composer({ author, onCreated }: ComposerProps) {
@@ -46,13 +39,21 @@ export function Composer({ author, onCreated }: ComposerProps) {
       onCreated(post);
       setText("");
       toast.success("Posted");
+    } catch {
+      const message = "Couldn't publish your post. Please try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <section aria-label="Create a post" className="rounded-xl border bg-card p-4 sm:p-6">
+    <section
+      id="composer"
+      aria-label="Create a post"
+      className="scroll-mt-6 rounded-xl border bg-card p-4 sm:p-6"
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -61,8 +62,10 @@ export function Composer({ author, onCreated }: ComposerProps) {
         className="flex gap-3"
       >
         <Avatar className="mt-1 hidden size-10 sm:flex">
-          {author.avatarUrl ? <AvatarImage src={author.avatarUrl} alt="" /> : null}
-          <AvatarFallback>{initials(author.displayName)}</AvatarFallback>
+          {author.avatarUrl ? (
+            <AvatarImage src={author.avatarUrl} alt="" />
+          ) : null}
+          <AvatarFallback>{getInitials(author.displayName)}</AvatarFallback>
         </Avatar>
 
         <div className="min-w-0 flex-1">
@@ -84,15 +87,21 @@ export function Composer({ author, onCreated }: ComposerProps) {
             }
             className="text-base"
           />
-          <div className="mt-2 flex items-center justify-between gap-3">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             {error ? (
-              <p id="composer-error" role="alert" className="text-xs text-destructive">
+              <p
+                id="composer-error"
+                role="alert"
+                className="min-w-0 flex-1 text-xs text-destructive"
+              >
                 {error}
               </p>
             ) : (
-              <span className="text-xs text-muted-foreground">Share it before dawn.</span>
+              <span className="text-xs text-muted-foreground">
+                Share it before dawn.
+              </span>
             )}
-            <div className="flex items-center gap-3">
+            <div className="ml-auto flex items-center gap-3">
               <span
                 id="composer-counter"
                 className={
@@ -110,7 +119,10 @@ export function Composer({ author, onCreated }: ComposerProps) {
                 aria-disabled={!canSubmit}
               >
                 {submitting ? (
-                  <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
+                  <Loader2Icon
+                    className="size-4 animate-spin"
+                    aria-hidden="true"
+                  />
                 ) : (
                   <SendHorizontalIcon strokeWidth={1.5} aria-hidden="true" />
                 )}

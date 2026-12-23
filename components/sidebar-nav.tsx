@@ -35,7 +35,9 @@ function memberItems(username: string): NavItem[] {
   ];
 }
 
-const guestItems: NavItem[] = [{ label: "Home", href: "/", icon: HomeIcon }];
+const guestItems: NavItem[] = [
+  { label: "Home", href: "/welcome", icon: HomeIcon },
+];
 
 function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;

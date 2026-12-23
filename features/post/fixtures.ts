@@ -32,6 +32,25 @@ function minutesAgo(minutes: number): string {
   return new Date(Date.now() - minutes * 60_000).toISOString();
 }
 
+// Inline SVG so fixture posts render an image without requesting a missing file.
+const FIXTURE_GRADIENT = `data:image/svg+xml,${encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'>" +
+    "<defs>" +
+    "<linearGradient id='a' x1='0' y1='0' x2='1' y2='1'>" +
+    "<stop offset='0' stop-color='#7c5cff'/>" +
+    "<stop offset='0.5' stop-color='#3a2a6b'/>" +
+    "<stop offset='1' stop-color='#0d0b14'/>" +
+    "</linearGradient>" +
+    "<radialGradient id='b' cx='0.25' cy='0.2' r='0.8'>" +
+    "<stop offset='0' stop-color='#c4b5fd' stop-opacity='0.55'/>" +
+    "<stop offset='1' stop-color='#c4b5fd' stop-opacity='0'/>" +
+    "</radialGradient>" +
+    "</defs>" +
+    "<rect width='1600' height='900' fill='url(#a)'/>" +
+    "<rect width='1600' height='900' fill='url(#b)'/>" +
+    "</svg>"
+)}`;
+
 export const mockPosts: PostDTO[] = [
   {
     id: "0198c7a3-0000-7000-8000-000000000001",
@@ -48,7 +67,7 @@ export const mockPosts: PostDTO[] = [
     id: "0198c7a3-0000-7000-8000-000000000002",
     author: mockAuthors.jonas,
     text: "Hot take: the best camera is the one small enough to always be in your coat pocket. Shot this whole series on a compact.",
-    imageUrl: "fixture-gradient",
+    imageUrl: FIXTURE_GRADIENT,
     likeCount: 132,
     commentCount: 12,
     likedByMe: true,
@@ -70,7 +89,7 @@ export const mockPosts: PostDTO[] = [
     id: "0198c7a3-0000-7000-8000-000000000004",
     author: mockAuthors.mira,
     text: "Late-night studio session. New print series is almost there — violet hour on matte paper hits different.",
-    imageUrl: "fixture-gradient",
+    imageUrl: FIXTURE_GRADIENT,
     likeCount: 56,
     commentCount: 8,
     likedByMe: false,

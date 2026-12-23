@@ -34,7 +34,7 @@ export function usePostList({ initialItems }: UsePostListOptions) {
           likedByMe: result.likedByMe,
           likeCount: result.likeCount,
         });
-        toast.success("your like wes saved");
+        // The optimistic update is already visible; no success toast needed.
       })
       .catch(() => {
         applyUpdate(target);
@@ -64,20 +64,20 @@ export function usePostList({ initialItems }: UsePostListOptions) {
   function prepend(item: PostDTO) {
     setPosts((current) => [item, ...current]);
   }
-  
-  // useCallback keeps the function reference stable so useEffect doesn't re-run unnecessarily
-  const replace = useCallback((items: PostDTO[])=>{
-    setPosts(items);
-  },[])
-  
-  // function append(items: PostDTO[]) {
-  //   setPosts((current) => [
-  //     ...current,
-  //     ...items.filter(
-  //       (item) => !current.some((existing) => existing.id === item.id)
-  //     ),
-  //   ]);
-  // }
 
-  return { posts, likeToggle, edited, deleted, prepend , replace};
+  function append(items: PostDTO[]) {
+    setPosts((current) => [
+      ...current,
+      ...items.filter(
+        (item) => !current.some((existing) => existing.id === item.id)
+      ),
+    ]);
+  }
+
+  // useCallback keeps the function reference stable so useEffect doesn't re-run unnecessarily
+  const replace = useCallback((items: PostDTO[]) => {
+    setPosts(items);
+  }, []);
+
+  return { posts, likeToggle, edited, deleted, prepend, append, replace };
 }

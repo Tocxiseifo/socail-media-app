@@ -38,9 +38,17 @@ export default function GlobalRouteError({
           An unexpected error occurred. Try again — if it persists, it&apos;s on us.
         </p>
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Button onClick={reset}>Try again</Button>
-        <Link href="/" className={cn(buttonVariants({ variant: "outline" }))}>
+      <div className="flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+        <Button className="w-full sm:w-auto" onClick={reset}>
+          Try again
+        </Button>
+        <Link
+          href="/"
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "w-full sm:w-auto"
+          )}
+        >
           Go home
         </Link>
       </div>

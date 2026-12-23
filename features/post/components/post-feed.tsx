@@ -58,26 +58,32 @@ export function PostFeed({
 
       {loadError ? (
         <ErrorState
-          title="Couldn't load posts"
+          title="Couldn't load more posts"
           description={loadError}
           onRetry={onLoadMore}
           className="py-10"
         />
       ) : null}
 
-      {nextCursor && !loadError ? (
+      {loadingMore ? (
+        <PostListSkeleton count={2} />
+      ) : nextCursor && !loadError ? (
         <div className="flex justify-center pt-2">
-          <Button variant="outline" onClick={onLoadMore} disabled={loadingMore}>
-            {loadingMore ? "Loading…" : "Load more"}
+          <Button variant="outline" onClick={onLoadMore}>
+            Load more
           </Button>
         </div>
       ) : null}
 
-      {loadingMore ? <PostListSkeleton count={2} /> : null}
-
       {!nextCursor && posts.length > 0 ? (
         <p className="pt-2 text-center text-xs text-muted-foreground">
-          You&apos;re all caught up. <Link href="/welcome" className="underline underline-offset-4">What is Vesper?</Link>
+          You&apos;re all caught up.{" "}
+          <Link
+            href="/welcome"
+            className="inline-flex min-h-11 items-center underline underline-offset-4 lg:min-h-0"
+          >
+            What is Vesper?
+          </Link>
         </p>
       ) : null}
     </div>

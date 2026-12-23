@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/errors";
 import type {
   CommentsResponse,
   CreateCommentResponse,
@@ -6,11 +7,23 @@ import type {
 import { mapCommentToDTO } from "./mapper/commentMapper";
 import type { AddCommentInput, CommentDTO, EditComment } from "./types/comment";
   
-export async function getComments(postId: string): Promise<CommentDTO[]> {
-  const response = await apiFetch<CommentsResponse>(
-    `/api/posts/comment/${postId}`
-  );
-  return response.comments.map(mapCommentToDTO);
+export async function getComments(
+  postId: string,
+  signal?: AbortSignal
+): Promise<CommentDTO[]> {
+  try {
+    const response = await apiFetch<CommentsResponse>(
+      `/api/posts/comment/${postId}`,
+      { signal }
+    );
+    return response.comments.map(mapCommentToDTO);
+  } catch (error) {
+    // The backend answers 404 when a post has no comments yet.
+    if (error instanceof ApiError && error.status === 404) {
+      return [];
+    }
+    throw error;
+  }
 }
 
 export async function addComment(input: AddCommentInput): Promise<CommentDTO> {

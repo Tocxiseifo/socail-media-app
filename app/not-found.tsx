@@ -13,8 +13,10 @@ export default function NotFound() {
       >
         <CompassIcon className="size-7" strokeWidth={1.5} />
       </div>
-      <div>
-        <h1 className="text-3xl font-bold tracking-[-0.02em]">Lost in the night.</h1>
+      <div className="max-w-sm">
+        <h1 className="text-3xl font-bold tracking-[-0.02em]">
+          Lost in the night.
+        </h1>
         <p className="mt-2 text-muted-foreground">
           This page doesn&apos;t exist — or it drifted away.
         </p>

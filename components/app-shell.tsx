@@ -9,11 +9,14 @@ import { BottomNav } from "@/components/bottom-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-function Wordmark() {
+function Wordmark({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      className="px-4 text-lg font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-md"
+      className={cn(
+        "inline-flex min-h-11 items-center rounded-md px-4 text-lg font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+        className
+      )}
     >
       Vesper<span className="text-primary">.</span>
     </Link>
@@ -32,12 +35,26 @@ export async function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
 
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b bg-background/95 py-2 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))] pt-[calc(0.5rem+env(safe-area-inset-top))] backdrop-blur supports-backdrop-filter:bg-background/80 lg:hidden">
+        <Wordmark className="px-1" />
+        {user ? (
+          <SidebarUserBlock user={user} compact />
+        ) : (
+          <Link
+            href="/login"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            Log in
+          </Link>
+        )}
+      </header>
+
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col gap-6 bg-sidebar px-4 py-6 lg:flex">
         <Wordmark />
 
         {user ? (
           <Link
-            href="/"
+            href="/#composer"
             className={cn(buttonVariants({ variant: "default" }), "w-full")}
           >
             <PlusIcon strokeWidth={1.5} aria-hidden="true" />
@@ -71,7 +88,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1200px] px-5 pt-6 pb-28 focus:outline-none lg:px-12 lg:pt-10 lg:pb-16"
+          className="mx-auto w-full max-w-[1200px] px-4 pt-5 pb-[calc(7rem+env(safe-area-inset-bottom))] focus:outline-none sm:px-5 lg:px-12 lg:pt-10 lg:pb-16"
         >
           {children}
         </main>

@@ -1,5 +1,3 @@
-import { PostAuthor } from "@/features/post/types/post";
-
 export interface BackendAuthor {
     _id: string;
     username: string;

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { timeAgo } from "@/lib/time";
+import { getInitials } from "@/lib/initials";
 import type { PostDTO } from "@/features/post/types/post";
 import { PostEditDialog } from "@/features/post/components/post-edit-dialog";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -32,16 +33,6 @@ interface PostCardProps {
   onDeleted?: (postId: string) => void;
 }
 
-function initials(displayName: string): string {
-  if (!displayName) return "?";
-  
-  return displayName
-    .split(" ")
-    .map((part) => part.charAt(0).toUpperCase())
-    .slice(0, 2)
-    .join("");
-}
-
 export function PostCard({
   post,
   viewerUsername,
@@ -51,21 +42,26 @@ export function PostCard({
 }: PostCardProps) {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
   const isOwner = post.author.username === viewerUsername;
   const isGuest = viewerUsername === null;
+  const showImage = Boolean(post.imageUrl) && !imageFailed;
+
   return (
     <article className="group rounded-xl border bg-card p-4 transition-shadow hover:shadow-glow sm:p-6">
       <div className="flex items-start gap-3">
         <Link
           href={`/u/${post.author.username}`}
-          className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="-m-1 shrink-0 rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={`${post.author.displayName}'s profile`}
         >
           <Avatar>
             {post.author.avatarUrl ? (
               <AvatarImage src={post.author.avatarUrl} alt="" />
             ) : null}
-            <AvatarFallback>{initials(post.author.displayName)}</AvatarFallback>
+            <AvatarFallback>
+              {getInitials(post.author.displayName)}
+            </AvatarFallback>
           </Avatar>
         </Link>
 
@@ -82,7 +78,10 @@ export function PostCard({
             </span>
           </div>
           <p className="text-xs text-muted-foreground">
-            <time dateTime={post.createdAt} title={new Date(post.createdAt).toLocaleString()}>
+            <time
+              dateTime={post.createdAt}
+              title={new Date(post.createdAt).toLocaleString()}
+            >
               {timeAgo(post.createdAt)}
             </time>
             {post.editedAt ? <span> · edited</span> : null}
@@ -98,8 +97,8 @@ export function PostCard({
                   size="icon-sm"
                   aria-label={`Post options for "${post.text.slice(0, 40)}"`}
                   className={cn(
-                    "opacity-60 transition-opacity sm:opacity-0 sm:group-hover:opacity-100",
-                    "focus-visible:sm:opacity-100 data-popup-open:sm:opacity-100"
+                    "opacity-60 transition-opacity lg:opacity-0 lg:group-hover:opacity-100",
+                    "focus-visible:lg:opacity-100 data-popup-open:lg:opacity-100"
                   )}
                 />
               }
@@ -111,7 +110,10 @@ export function PostCard({
                 <PencilIcon strokeWidth={1.5} />
                 Edit
               </DropdownMenuItem>
-              <DropdownMenuItem variant="destructive" onClick={() => setDeleteOpen(true)}>
+              <DropdownMenuItem
+                variant="destructive"
+                onClick={() => setDeleteOpen(true)}
+              >
                 <Trash2Icon strokeWidth={1.5} />
                 Delete
               </DropdownMenuItem>
@@ -124,18 +126,34 @@ export function PostCard({
         {post.text}
       </p>
 
-      {post.imageUrl ? (
+      {showImage ? (
+        <div className="mt-4 overflow-hidden rounded-xl border bg-muted">
+          {/* Remote post images are arbitrary user URLs; next/image needs host allowlisting. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={post.imageUrl ?? undefined}
+            alt="Attached to this post"
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageFailed(true)}
+            className="aspect-[16/9] w-full object-cover"
+          />
+        </div>
+      ) : post.imageUrl ? (
         <div
           aria-hidden="true"
           className="mt-4 aspect-[16/9] w-full rounded-xl bg-gradient-to-br from-primary/30 via-secondary/40 to-background"
         />
       ) : null}
 
-      <div className="mt-3 flex items-center gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100">
+      <div className="mt-3 flex items-center gap-1 transition-opacity sm:opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100">
         {isGuest || !onLikeToggle ? (
-          <span className="flex items-center gap-1.5 px-2 py-1.5 text-sm text-muted-foreground">
+          <span className="flex min-h-10 items-center gap-1.5 px-2 py-1.5 text-sm text-muted-foreground">
             <HeartIcon
-              className={cn("size-4", post.likedByMe && "fill-primary text-primary")}
+              className={cn(
+                "size-4",
+                post.likedByMe && "fill-primary text-primary"
+              )}
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -155,7 +173,10 @@ export function PostCard({
             onClick={() => onLikeToggle(post)}
           >
             <HeartIcon
-              className={cn("size-4", post.likedByMe && "fill-primary !text-primary")}
+              className={cn(
+                "size-4",
+                post.likedByMe && "fill-primary !text-primary"
+              )}
               strokeWidth={1.5}
               aria-hidden="true"
             />

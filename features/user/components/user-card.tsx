@@ -3,48 +3,45 @@ import type { ReactNode } from "react";
 
 import type { ProfileCardUser } from "@/features/user/types/user";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getInitials } from "@/lib/initials";
 
 interface UserCardProps {
   user: ProfileCardUser;
   action?: ReactNode;
 }
 
-function initials(displayName: string): string {
-  return displayName
-    .split(" ")
-    .map((part) => part.charAt(0).toUpperCase())
-    .slice(0, 2)
-    .join("");
-}
-
 export function UserCard({ user, action }: UserCardProps) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border bg-card p-4">
+    <div className="flex items-center gap-3 rounded-xl border bg-card p-3 sm:p-4">
       <Link
         href={`/u/${user.username}`}
-        className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="-m-1 shrink-0 rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={`${user.displayName}'s profile`}
       >
         <Avatar>
-          {user.avatarUrl ? <AvatarImage src={user.avatarUrl} alt="" /> : null}
-          <AvatarFallback>{initials(user.displayName)}</AvatarFallback>
+          {user.avatarUrl ? (
+            <AvatarImage src={user.avatarUrl} alt="" />
+          ) : null}
+          <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
         </Avatar>
       </Link>
 
-      <div className="min-w-0 flex-1">
-        <Link
-          href={`/u/${user.username}`}
-          className="block truncate text-sm font-semibold hover:underline"
-        >
+      <Link
+        href={`/u/${user.username}`}
+        className="min-h-11 min-w-0 flex-1 rounded-md py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <span className="block truncate text-sm font-semibold">
           {user.displayName}
-        </Link>
-        <p className="truncate text-xs text-muted-foreground">
+        </span>
+        <span className="block truncate text-xs text-muted-foreground">
           @{user.username}
-        </p>
+        </span>
         {user.bio ? (
-          <p className="mt-1 truncate text-xs text-muted-foreground">{user.bio}</p>
+          <span className="mt-0.5 line-clamp-2 block break-words text-xs text-muted-foreground sm:truncate">
+            {user.bio}
+          </span>
         ) : null}
-      </div>
+      </Link>
 
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>

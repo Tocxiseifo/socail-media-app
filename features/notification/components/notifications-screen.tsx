@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,11 +10,7 @@ import { NotificationList } from "./notification-list";
 
 export function NotificationsScreen() {
   const unreadCount = useNotificationUnreadCount();
-  const { refresh, markAllAsRead } = useNotificationActions();
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
+  const { markAllAsRead } = useNotificationActions();
 
   const description =
     unreadCount > 0
@@ -33,6 +27,7 @@ export function NotificationsScreen() {
             <Button
               variant="outline"
               size="sm"
+              className="w-full sm:w-auto"
               onClick={() => void markAllAsRead()}
             >
               Mark all as read

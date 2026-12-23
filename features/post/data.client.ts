@@ -14,11 +14,13 @@ import type { CreatePostInput, FeedPage, PostDTO } from "./types/post";
 
 export { getPostsByAuthor };
 
-export async function getHomeFeed(_options?: {
+export async function getHomeFeed(options?: {
   cursor?: string;
+  signal?: AbortSignal;
 }): Promise<FeedPage> {
-  const response = await apiFetch<FeedResponse>("/api/posts/feed");
-  console.log(response);
+  const response = await apiFetch<FeedResponse>("/api/posts/feed", {
+    signal: options?.signal,
+  });
 
   return {
     items: response.feeds.map(mapPostToDTO),

@@ -44,9 +44,11 @@ export function FollowButton({
     <Button
       variant={isFollowing ? "outline" : "default"}
       size="sm"
+      className="min-w-24"
       onClick={handleClick}
       disabled={pending}
       aria-pressed={isFollowing}
+      aria-busy={pending}
     >
       {isFollowing ? "Following" : "Follow"}
     </Button>

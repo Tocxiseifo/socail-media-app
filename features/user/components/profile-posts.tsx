@@ -6,6 +6,7 @@ import { usePostList } from "@/features/post/hooks/use-post-list";
 import { getPostsByAuthor } from "@/features/post/data.client";
 import { PostCard } from "@/features/post/components/post-card";
 import { PostListSkeleton } from "@/features/post/components/post-list-skeleton";
+import { ErrorState } from "@/components/error-state";
 import { Button } from "@/components/ui/button";
 
 interface ProfilePostsProps {
@@ -19,7 +20,7 @@ export function ProfilePosts({
   viewerUsername,
   initialPage,
 }: ProfilePostsProps) {
-  const { posts, likeToggle, edited, deleted } = usePostList({
+  const { posts, likeToggle, edited, deleted, append } = usePostList({
     initialItems: initialPage.items,
   });
   const [nextCursor, setNextCursor] = useState<string | null>(
@@ -35,7 +36,7 @@ export function ProfilePosts({
     setLoadError(null);
     try {
       const page = await getPostsByAuthor({ username, cursor: nextCursor });
-      // append(page.items);
+      append(page.items);
       setNextCursor(page.nextCursor);
     } catch {
       setLoadError("Couldn't load more posts.");
@@ -61,19 +62,24 @@ export function ProfilePosts({
         />
       ))}
 
-      {nextCursor || loadError ? (
+      {loadError ? (
+        <ErrorState
+          title="Couldn't load more posts"
+          description={loadError}
+          onRetry={() => void loadMore()}
+          className="py-10"
+        />
+      ) : null}
+
+      {loadingMore ? (
+        <PostListSkeleton count={2} />
+      ) : nextCursor && !loadError ? (
         <div className="flex justify-center pt-2">
-          <Button
-            variant="outline"
-            onClick={() => void loadMore()}
-            disabled={loadingMore}
-          >
-            {loadingMore ? "Loading…" : "Load more"}
+          <Button variant="outline" onClick={() => void loadMore()}>
+            Load more
           </Button>
         </div>
       ) : null}
-
-      {loadingMore ? <PostListSkeleton count={2} /> : null}
     </div>
   );
 }

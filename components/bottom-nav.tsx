@@ -20,6 +20,8 @@ interface BottomNavItem {
   href: string;
   icon: LucideIcon;
   showUnreadBadge?: boolean;
+  /** Anchor-only links (e.g. the composer shortcut) never own a pathname. */
+  anchorOnly?: boolean;
 }
 
 function BottomLink({ item, active }: { item: BottomNavItem; active: boolean }) {
@@ -29,7 +31,7 @@ function BottomLink({ item, active }: { item: BottomNavItem; active: boolean }) 
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-w-0 flex-col items-center justify-center gap-1 px-2 py-2 text-[11px] font-medium transition-colors",
+        "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium transition-colors",
         active ? "text-primary" : "text-muted-foreground hover:text-foreground"
       )}
     >
@@ -39,7 +41,7 @@ function BottomLink({ item, active }: { item: BottomNavItem; active: boolean }) 
           <NotificationUnreadBadge className="absolute -top-1.5 -right-2.5 h-4 min-w-4 px-1 text-[10px]" />
         ) : null}
       </span>
-      <span className="truncate">{item.label}</span>
+      <span className="max-w-full truncate">{item.label}</span>
     </Link>
   );
 }
@@ -56,7 +58,12 @@ export function BottomNav({ user }: { user: SessionUser | null }) {
           icon: BellIcon,
           showUnreadBadge: true,
         },
-        { label: "New post", href: "/", icon: PlusIcon },
+        {
+          label: "New post",
+          href: "/#composer",
+          icon: PlusIcon,
+          anchorOnly: true,
+        },
         {
           label: "Profile",
           href: `/u/${user.username}`,
@@ -64,20 +71,31 @@ export function BottomNav({ user }: { user: SessionUser | null }) {
         },
       ]
     : [
-        { label: "Home", href: "/", icon: HomeIcon },
+        { label: "Home", href: "/welcome", icon: HomeIcon },
         { label: "Log in", href: "/login", icon: LogInIcon },
       ];
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (item: BottomNavItem) => {
+    if (item.anchorOnly) return false;
+    return item.href === "/"
+      ? pathname === "/"
+      : pathname.startsWith(item.href);
+  };
 
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
+      style={{
+        gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
+      }}
+      className="fixed inset-x-0 bottom-0 z-40 grid border-t bg-card pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:hidden"
     >
       {items.map((item) => (
-        <BottomLink key={item.label} item={item} active={isActive(item.href)} />
+        <BottomLink
+          key={item.label}
+          item={item}
+          active={isActive(item)}
+        />
       ))}
     </nav>
   );

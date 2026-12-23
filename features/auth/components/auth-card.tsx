@@ -13,7 +13,7 @@ export function AuthCard({ title, subtitle, children, className }: AuthCardProps
   return (
     <div
       className={cn(
-        "w-full max-w-sm rounded-xl border bg-card p-6",
+        "w-full max-w-sm rounded-xl border bg-card p-4 sm:p-6",
         className
       )}
     >

@@ -85,19 +85,19 @@ export function CommentForm({ postId, viewer, onCreated }: CommentFormProps) {
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `comment-error-${postId}` : undefined}
       />
-      <div className="mt-2 flex items-center justify-between gap-3">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
         {error ? (
           <p
             id={`comment-error-${postId}`}
             role="alert"
-            className="text-xs text-destructive"
+            className="min-w-0 flex-1 text-xs text-destructive"
           >
             {error}
           </p>
         ) : (
           <span />
         )}
-        <div className="flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-3">
           <span className="text-xs text-muted-foreground">
             {text.length}/{COMMENT_TEXT_MAX_LENGTH}
           </span>
@@ -106,6 +106,7 @@ export function CommentForm({ postId, viewer, onCreated }: CommentFormProps) {
           </Button>
         </div>
       </div>
+
     </form>
   );
 }

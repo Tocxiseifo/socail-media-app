@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getInitials } from "@/lib/initials";
 import { timeAgo } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { getNotificationHref } from "../navigation";
@@ -31,14 +32,6 @@ const TYPE_ICON: Record<NotificationType, LucideIcon> = {
   like: HeartIcon,
   comment: MessageCircleIcon,
 };
-
-function initials(displayName: string): string {
-  return displayName
-    .split(" ")
-    .map((part) => part.charAt(0).toUpperCase())
-    .slice(0, 2)
-    .join("");
-}
 
 function NotificationItemComponent({
   notification,
@@ -65,14 +58,14 @@ function NotificationItemComponent({
       <Link
         href={`/u/${notification.sender.username}`}
         aria-label={`${notification.sender.displayName}'s profile`}
-        className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="-m-1.5 shrink-0 rounded-full p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Avatar size="sm">
           {notification.sender.avatarUrl ? (
             <AvatarImage src={notification.sender.avatarUrl} alt="" />
           ) : null}
           <AvatarFallback>
-            {initials(notification.sender.displayName)}
+            {getInitials(notification.sender.displayName)}
           </AvatarFallback>
         </Avatar>
       </Link>
@@ -83,7 +76,7 @@ function NotificationItemComponent({
           onClick={handleRead}
           className="block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <p className="text-sm leading-5">
+          <p className="break-words text-sm leading-5">
             <span className="font-semibold">
               {notification.sender.displayName}
             </span>{" "}
@@ -91,6 +84,9 @@ function NotificationItemComponent({
               @{notification.sender.username}
             </span>{" "}
             <span>{ACTION_TEXT[notification.type]}</span>
+            {!notification.isRead ? (
+              <span className="sr-only"> (unread)</span>
+            ) : null}
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
             <TypeIcon
@@ -110,7 +106,7 @@ function NotificationItemComponent({
 
       {!notification.isRead ? (
         <span
-          aria-label="Unread"
+          aria-hidden="true"
           className="mt-1.5 size-2 shrink-0 rounded-full bg-primary"
         />
       ) : null}

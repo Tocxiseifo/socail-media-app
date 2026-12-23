@@ -15,10 +15,10 @@ const principles = ["Curated feeds", "No ads, no algorithms", "Dark by design"];
 
 export default function WelcomePage() {
   return (
-    <div className="relative flex w-full max-w-2xl flex-col items-center gap-8 py-12 text-center">
+    <div className="relative flex w-full max-w-2xl flex-col items-center gap-6 overflow-x-clip py-8 text-center sm:gap-8 sm:py-12">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 left-1/2 size-72 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"
+        className="pointer-events-none absolute -top-16 left-1/2 size-72 max-w-[100vw] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"
       />
 
       <div
@@ -48,16 +48,19 @@ export default function WelcomePage() {
         ))}
       </ul>
 
-      <div className="relative flex flex-col gap-3 sm:flex-row">
+      <div className="relative flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
         <Link
           href="/signup"
-          className={cn(buttonVariants({ size: "lg" }), "px-6")}
+          className={cn(buttonVariants({ size: "lg" }), "w-full px-6 sm:w-auto")}
         >
           Join Vesper
         </Link>
         <Link
           href="/login"
-          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "px-6")}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "w-full px-6 sm:w-auto"
+          )}
         >
           Log in
         </Link>

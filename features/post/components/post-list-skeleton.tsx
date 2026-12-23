@@ -10,9 +10,9 @@ export function PostListSkeleton({ count = 3, className }: PostListSkeletonProps
   return (
     <div aria-hidden="true" className={cn("flex flex-col gap-4", className)}>
       {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="rounded-xl border bg-card p-6">
+        <div key={index} className="rounded-xl border bg-card p-4 sm:p-6">
           <div className="flex items-center gap-3">
-            <Skeleton className="size-10 rounded-full" />
+            <Skeleton className="size-9 rounded-full lg:size-8" />
             <div className="flex-1 space-y-2">
               <Skeleton className="h-4 w-32" />
               <Skeleton className="h-3 w-16" />

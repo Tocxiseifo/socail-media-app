@@ -1,14 +1,19 @@
 ﻿"use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
+import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { signupSchema, type SignupInput } from "@/features/auth/schemas/auth";
-import { FormField } from "@/features/auth/components/form-field";
-import { FormActions } from "@/features/auth/components/form-field";
+import {
+  FormActions,
+  FormField,
+} from "@/features/auth/components/form-field";
 import { useAuth } from "@/features/auth/context";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export function SignupForm() {
   const router = useRouter();
@@ -20,6 +25,7 @@ export function SignupForm() {
     handleSubmit,
     formState: { errors },
   } = useForm<SignupInput>({
+    resolver: standardSchemaResolver(signupSchema),
     defaultValues: {
       email: "",
       username: "",
@@ -83,26 +89,16 @@ export function SignupForm() {
         error={errors.password?.message}
         registration={register("password")}
       />
-      {/* <FormField
-        id="confirmPassword"
-        label="Confirm password"
-        type="password"
-        autoComplete="new-password"
-        placeholder="••••••••"
-        error={errors.confirmPassword?.message}
-        {...register("confirmPassword")}
-      /> */}
-      <FormActions
-      >
-        <button
-        type="submit"
-        disabled={isSubmitting}
-      >
-      {isSubmitting ? "Creating account..." : "Sign up"}
-      </button>
-      <a href="/login">
-        Log in
-      </a>
+      <FormActions>
+        <Button type="submit" className="w-full" disabled={isSubmitting}>
+          {isSubmitting ? "Creating account..." : "Sign up"}
+        </Button>
+        <Link
+          href="/login"
+          className={buttonVariants({ variant: "outline", className: "w-full" })}
+        >
+          Log in
+        </Link>
       </FormActions>
     </form>
   );

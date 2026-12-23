@@ -18,17 +18,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { getInitials } from "@/lib/initials";
 
 interface ProfileSettingsFormProps {
   profile: UserProfile;
-}
-
-function initials(displayName: string): string {
-  return displayName
-    .split(" ")
-    .map((part) => part.charAt(0).toUpperCase())
-    .slice(0, 2)
-    .join("");
 }
 
 export function ProfileSettingsForm({ profile }: ProfileSettingsFormProps) {
@@ -68,7 +61,7 @@ export function ProfileSettingsForm({ profile }: ProfileSettingsFormProps) {
           {profile.avatarUrl ? (
             <AvatarImage src={profile.avatarUrl} alt="" />
           ) : null}
-          <AvatarFallback>{initials(profile.displayName)}</AvatarFallback>
+          <AvatarFallback>{getInitials(profile.displayName)}</AvatarFallback>
         </Avatar>
         <p className="text-xs text-muted-foreground">
           Avatar uploads arrive with media storage. Your initials represent you
@@ -80,7 +73,7 @@ export function ProfileSettingsForm({ profile }: ProfileSettingsFormProps) {
         <Label htmlFor="username-readonly">Username</Label>
         <p
           id="username-readonly"
-          className="rounded-lg border border-input bg-input/30 px-2.5 py-1.5 text-sm text-muted-foreground"
+          className="flex min-h-11 flex-wrap items-center gap-x-1.5 rounded-lg border border-input bg-input/30 px-3 py-2 text-base text-muted-foreground lg:min-h-8 lg:px-2.5 lg:py-1 lg:text-sm"
         >
           @{profile.username}{" "}
           <span className="text-[11px] normal-case">(usernames are permanent)</span>
@@ -108,7 +101,7 @@ export function ProfileSettingsForm({ profile }: ProfileSettingsFormProps) {
             onChange: (event) => setBioLength(event.target.value.length),
           })}
         />
-        <div className="flex items-center justify-between">
+        <div className="flex items-start justify-between gap-2">
           {errors.bio ? (
             <p id="bio-error" role="alert" className="text-xs text-destructive">
               {errors.bio.message}
@@ -116,14 +109,21 @@ export function ProfileSettingsForm({ profile }: ProfileSettingsFormProps) {
           ) : (
             <span />
           )}
-          <span id="bio-counter" className="text-xs text-muted-foreground">
+          <span
+            id="bio-counter"
+            className="ml-auto shrink-0 text-xs text-muted-foreground"
+          >
             {bioLength}/{BIO_MAX_LENGTH}
           </span>
         </div>
       </div>
 
-      <FormActions className="flex-row justify-end pt-0">
-        <Button type="submit" disabled={isSubmitting}>
+      <FormActions className="pt-0 sm:flex-row sm:justify-end">
+        <Button
+          type="submit"
+          className="w-full sm:w-auto"
+          disabled={isSubmitting}
+        >
           {isSubmitting ? "Saving…" : "Save changes"}
         </Button>
       </FormActions>

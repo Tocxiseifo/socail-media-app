@@ -38,6 +38,7 @@ export function LoginForm() {
       await login(values.email, values.password);
       toast.success("Welcome back");
       router.push("/");
+      router.refresh();
     } catch (error) {
       const message = error instanceof Error ? error.message : "Login failed";
       toast.error(message);

@@ -51,9 +51,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const refreshUser = async () => {
+    const currentUser = await fetchCurrentUser();
+    setUser(currentUser);
+  };
+
   const login = async (email: string, password: string) => {
     const currentUser = await loginRequest(email, password);
     setUser(currentUser);
+    await refreshUser();
   };
 
   const register = async (input: RegisterInput) => {

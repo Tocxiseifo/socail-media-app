@@ -45,7 +45,7 @@ export interface RegisterResponse {
 }
 
 export interface CurrentUserResponse {
-  user: BackendUser;
+  user: BackendUser | null;
 }
 
 export interface LogoutResponse {

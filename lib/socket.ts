@@ -8,4 +8,7 @@ const SOCKET_URL =
 export const socket = io(SOCKET_URL, {
   autoConnect: false,
   withCredentials: true,
+  // Same-origin rewrites proxy HTTP polling but not WebSocket upgrades, so
+  // stay on polling to avoid failed upgrade handshakes.
+  transports: ["polling"],
 });

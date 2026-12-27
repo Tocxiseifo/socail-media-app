@@ -18,7 +18,7 @@ export interface RegisterInput {
 export async function fetchCurrentUser(): Promise<SessionUser | null> {
   try {
     const { user } = await apiFetch<CurrentUserResponse>("/api/auth/me");
-    return mapUserToSessionUser(user);
+    return user ? mapUserToSessionUser(user) : null;
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       return null;

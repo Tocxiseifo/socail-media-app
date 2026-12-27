@@ -1,5 +1,4 @@
-﻿import { API_BASE_URL } from "./config";
-import { ApiError, extractErrorMessage } from "./errors";
+﻿import { ApiError, extractErrorMessage } from "./errors";
 
 export async function apiFetch<T>(
   path: string,
@@ -10,7 +9,7 @@ export async function apiFetch<T>(
     headers.set("Content-Type", "application/json");
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(path, {
     ...options,
     headers,
     credentials: "include",

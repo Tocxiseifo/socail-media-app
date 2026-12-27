@@ -1,9 +1,9 @@
 import { io } from "socket.io-client";
 
+// Connect through this app's own origin so the Socket.IO handshake carries the
+// first-party auth cookie (next.config.ts rewrites /socket.io to the backend).
 const SOCKET_URL =
-  process.env.NEXT_PUBLIC_SOCKET_URL ??
-  process.env.NEXT_PUBLIC_API_BASE_URL ??
-  "http://localhost:3300";
+  typeof window !== "undefined" ? window.location.origin : undefined;
 
 export const socket = io(SOCKET_URL, {
   autoConnect: false,

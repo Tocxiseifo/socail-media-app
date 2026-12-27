@@ -4,6 +4,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -31,16 +32,25 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  // Bumped whenever an explicit auth action starts. The mount-time session
+  // probe can resolve late (for example after logout); ignore responses from
+  // an older generation so they cannot overwrite the newer auth state.
+  const authGenerationRef = useRef(0);
 
   useEffect(() => {
     let active = true;
+    const generation = authGenerationRef.current;
 
     fetchCurrentUser()
       .then((currentUser) => {
-        if (active) setUser(currentUser);
+        if (active && authGenerationRef.current === generation) {
+          setUser(currentUser);
+        }
       })
       .catch(() => {
-        if (active) setUser(null);
+        if (active && authGenerationRef.current === generation) {
+          setUser(null);
+        }
       })
       .finally(() => {
         if (active) setIsLoading(false);
@@ -52,18 +62,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
+    const generation = ++authGenerationRef.current;
     const currentUser = await loginRequest(email, password);
-    setUser(currentUser);
+    if (authGenerationRef.current === generation) {
+      setUser(currentUser);
+      setIsLoading(false);
+    }
   };
 
   const register = async (input: RegisterInput) => {
+    const generation = ++authGenerationRef.current;
     const currentUser = await registerRequest(input);
-    setUser(currentUser);
+    if (authGenerationRef.current === generation) {
+      setUser(currentUser);
+      setIsLoading(false);
+    }
   };
 
   const logout = async () => {
+    const generation = ++authGenerationRef.current;
     await logoutRequest();
-    setUser(null);
+    if (authGenerationRef.current === generation) {
+      setUser(null);
+      setIsLoading(false);
+    }
   };
 
   return (

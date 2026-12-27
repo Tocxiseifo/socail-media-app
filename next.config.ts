@@ -29,14 +29,10 @@ const nextConfig: NextConfig = {
         destination: `${backendUrl}/api/:path*`,
       },
       {
-        // Next strips the trailing slash before matching rewrites, but the
-        // Socket.IO endpoint expects "/socket.io/".
+        // The client requests "/socket.io" (addTrailingSlash: false); the
+        // backend's Socket.IO endpoint expects "/socket.io/".
         source: "/socket.io",
         destination: `${backendUrl}/socket.io/`,
-      },
-      {
-        source: "/socket.io/:path*",
-        destination: `${backendUrl}/socket.io/:path*`,
       },
     ];
   },

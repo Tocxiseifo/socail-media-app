@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/features/auth/context";
 import { NotificationProvider } from "@/features/notification/context";
 import  SocketProvider  from "@/providers/socketProvider"
+import ServiceWorker from "@/components/serviceWorker";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,19 +17,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Vesper",
-  description: "A minimal social space.",
-};
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#131313",
+  themeColor: "#0f172a",
   colorScheme: "dark",
 };
 
+export const metadata: Metadata = {
+  title: "Vesper",
+  description: "A minimal social space.",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+};
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -42,6 +48,7 @@ export default function RootLayout({
         <AuthProvider>
           <SocketProvider>
             <NotificationProvider>
+              <ServiceWorker />
               {children}
             </NotificationProvider>
           </SocketProvider>

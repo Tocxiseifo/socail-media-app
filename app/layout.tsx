@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   description: "A minimal social space.",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/my-socalmediaapp/app/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
 };

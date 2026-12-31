@@ -119,19 +119,19 @@ The design system is anchored in a "Midnight Minimalist" aesthetic, blending the
 The visual language utilizes **Modern Minimalism** with a hint of **Glassmorphism**. Surfaces feel like polished obsidian, using deep layering and subtle violet luminescence to guide the eye. Every interaction should feel intentional, frictionless, and premium. The emotional response is one of exclusive calm—a digital "night mode" for the cultural elite.
 
 ## Colors
-The palette is dominated by a near-black foundation to provide maximum contrast for visual content. 
+The palette is dominated by a near-black foundation to provide maximum contrast for visual content.
 
 - **Primary (Electric Violet):** Reserved exclusively for high-priority actions, active states, and brand-critical moments. It should be used sparingly to maintain its impact.
 - **Surface & Borders:** Depth is created through value shifts rather than shadows. The `#171717` surface acts as the primary container color, while `#262626` provides thin, architectural definition.
 - **Typography:** Primary information uses `#F5F5F5` for crisp readability, while metadata and placeholder content use `#9CA3AF` to recede into the background.
 
 ## Typography
-The system uses **Inter** across all levels to maintain a systematic, utilitarian, and modern feel. 
+The system uses **Inter** across all levels to maintain a systematic, utilitarian, and modern feel.
 
 Hierarchy is established through weight and scale. Large display titles use tight letter-spacing and bold weights to command attention. Body text is optimized for long-form reading with generous line heights. Labels often utilize uppercase styling with increased letter spacing to differentiate functional UI elements from user-generated content. On mobile, display sizes scale down significantly to ensure content remains the focal point without overwhelming the viewport.
 
 ## Layout & Spacing
-This design system utilizes a **fluid grid** model with generous margins to evoke a gallery-like feel. 
+This design system utilizes a **fluid grid** model with generous margins to evoke a gallery-like feel.
 
 - **Desktop:** A 12-column grid with a fixed sidebar (280px). Content is centered with a max-width of 1200px to prevent excessive line lengths.
 - **Mobile:** A single-column flow with 20px side margins. Navigation is anchored to the bottom to facilitate one-handed use.
@@ -155,20 +155,20 @@ The shape language is consistently "Rounded" to soften the intensity of the dark
 
 ## Components
 
-- **Buttons:** 
+- **Buttons:**
   - *Primary:* Solid Electric Violet with white text. High-contrast and impactful.
   - *Secondary:* Ghost style with a `#262626` border and `#F5F5F5` text.
-- **Cards:** 
-  - Should have no visible shadow. Use a 1px border. 
-  - Content should have `24px` internal padding. 
+- **Cards:**
+  - Should have no visible shadow. Use a 1px border.
+  - Content should have `24px` internal padding.
   - Images within cards should have a `12px` inner radius.
 - **Navigation:**
   - *Desktop Sidebar:* Transparent background with active links highlighted by a vertical violet bar on the left edge.
   - *Mobile Bottom Bar:* Solid `#171717` with a subtle top border. Icons use `#9CA3AF` for inactive and `#8B5CF6` for active states.
-- **Input Fields:** 
-  - Deep charcoal fill with no border unless focused. 
+- **Input Fields:**
+  - Deep charcoal fill with no border unless focused.
   - On focus, the border transitions to Electric Violet with a faint violet outer glow.
-- **Chips/Tags:** 
+- **Chips/Tags:**
   - Small, pill-shaped containers with `#262626` background and `#9CA3AF` text.
-- **Feed Items:** 
+- **Feed Items:**
   - Minimize visible icons (like Like/Share) until hover or interaction to keep the visual field clean. Use thin, 1.5pt stroke icons.
